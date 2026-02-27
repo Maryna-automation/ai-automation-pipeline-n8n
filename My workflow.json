@@ -1,0 +1,522 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -176,
+        352
+      ],
+      "id": "d7f5cf45-211b-435b-a356-ae34e032f62d",
+      "name": "Telegram Trigger",
+      "webhookId": "9ea42516-72e6-4f3f-9c82-889fd54a34c1",
+      "credentials": {
+        "telegramApi": {
+          "id": "K1AhiZHUq0KGizRC",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1SqSsD5MbRBFiSfxANgOIjmXeH7S_4PiDE8ql9BHvUtM",
+          "mode": "list",
+          "cachedResultName": "учёба_n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SqSsD5MbRBFiSfxANgOIjmXeH7S_4PiDE8ql9BHvUtM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Лист1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1SqSsD5MbRBFiSfxANgOIjmXeH7S_4PiDE8ql9BHvUtM/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "имя": "={{ $('Telegram Trigger').item.json.message.chat.first_name }}",
+            "текст": "={{ $('Telegram Trigger').item.json.message.text }}",
+            "дата": "={{ $now.format('dd.MM.yyyy HH:mm') }}",
+            "перевод": "={{ $('Message a model').item.json.content.parts[0].text }}",
+            "статус": "выполнено",
+            "категория": "={{ $('Send message and wait for response').item.json.data.category }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "дата",
+              "displayName": "дата",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "имя",
+              "displayName": "имя",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "текст",
+              "displayName": "текст",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "перевод",
+              "displayName": "перевод",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "статус",
+              "displayName": "статус",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "категория",
+              "displayName": "категория",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1520,
+        352
+      ],
+      "id": "5e0f2d67-50c2-4e0b-b922-289d0d21cb16",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "lwcR8zSvtODk09Zy",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-flash-latest",
+          "mode": "list",
+          "cachedResultName": "models/gemini-flash-latest"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Переведи следующий текст на английский язык. Выдай только перевод без лишних комментариев:{{ $json.message.text }}\n{{ $json.content.parts[0].text }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        352
+      ],
+      "id": "a46be8e6-e1f8-4239-8480-5f69dcf37864",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "qHwVIRIANcTzsTOq",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "value": "31069b81-e490-80f5-81d4-e80c4b8613cf",
+          "mode": "list",
+          "cachedResultName": "Мой ИТ-Словарь",
+          "cachedResultUrl": "https://www.notion.so/31069b81e49080f581d4e80c4b8613cf"
+        },
+        "title": "=test from n8n",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Name|title",
+              "title": "={{ $('Telegram Trigger').item.json.message.text }}\n"
+            },
+            {
+              "key": "перевод|rich_text",
+              "textContent": "={{ $('Message a model').item.json.content.parts[0].text }}"
+            },
+            {
+              "key": "категория|select",
+              "selectValue": "={{ $json.data.category }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [
+        1296,
+        352
+      ],
+      "id": "efbd65ce-1db5-4e2a-918f-02b9181330a9",
+      "name": "Create a database page",
+      "credentials": {
+        "notionApi": {
+          "id": "Fe00qg46QfzJAf1S",
+          "name": "Notion account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "57eb2b19-2c90-4365-90f4-0e8b991acf17",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        496,
+        256
+      ],
+      "id": "de7e8914-7085-4dc2-acec-74243940c7f6",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "chatId": "6315359650",
+        "message": "=Перевод:\n {{ $('Message a model').item.json.content.parts[0].text }}\nКакой тег присвоим?",
+        "responseType": "customForm",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "category",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "работа"
+                  },
+                  {
+                    "option": "учеба"
+                  },
+                  {
+                    "option": "быт"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1072,
+        352
+      ],
+      "id": "c94b046e-519d-4c42-8113-69224521680d",
+      "name": "Send message and wait for response",
+      "webhookId": "8b0063af-6001-4347-a017-26cefed12c91",
+      "credentials": {
+        "telegramApi": {
+          "id": "K1AhiZHUq0KGizRC",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    },
+                    "id": "1ef1b8f5-890a-4454-8f40-937c50b307b9"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "46f4fb49-5ef6-48a3-8047-237eecf66728",
+                    "leftValue": "={{ $json.message.voice.file_id }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        48,
+        352
+      ],
+      "id": "89585fdc-e0dc-478c-b213-fa8e086764c4",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $('Telegram Trigger').item.json.message.voice.file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        272,
+        448
+      ],
+      "id": "ba4a4efa-26c8-454e-b15a-811ee58e872d",
+      "name": "Get a file",
+      "webhookId": "3b2ab78c-0e1a-4f02-a1ac-6d511c7cf792",
+      "credentials": {
+        "telegramApi": {
+          "id": "K1AhiZHUq0KGizRC",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        496,
+        448
+      ],
+      "id": "f0abe98c-3c67-4e58-a013-1318809a27df",
+      "name": "Transcribe a recording",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "qHwVIRIANcTzsTOq",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send message and wait for response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a database page": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send message and wait for response": {
+      "main": [
+        [
+          {
+            "node": "Create a database page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file": {
+      "main": [
+        [
+          {
+            "node": "Transcribe a recording",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe a recording": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "0442e65a-f0bf-429e-931a-5383ce0483bc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "235e64adc9683a89fd429fe7b6b9dc0a4e6b5b11772c0f8e0df31ab429ada0ea"
+  },
+  "id": "hFWXqUEWPXhl6xvk",
+  "tags": []
+}
