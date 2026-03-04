@@ -1,18 +1,100 @@
-# ai-automation-pipeline-n8n
-My Multi-Channel AI Assistant (n8n + Gemini)
-​Это мой первый профессиональный проект в области AI-автоматизации. Бот умеет не просто пересылать сообщения, а думать и помогать!
-​🌟 Основные функции:
-​Голосовое управление: Бот принимает голосовые сообщения, расшифровывает их (Whisper/OpenAI) и отправляет на обработку.
-​Умный перевод: Текст (или расшифровка голоса) автоматически переводится через Gemini 2.0 Flash.
-​Сложная логика: Реализован обход фильтров для бесперебойной работы как с текстовыми, так и с аудио-сообщениями.
-​Авто-архив: После обработки данные сохраняются в Notion и Google Sheets.
-​🛠 Стек технологий:
-​n8n | Telegram API | Google Gemini API | OpenAI API | Notion | Google Sheets
+# 🚀 AI Automation Pipeline (n8n)
 
-Multi-Channel AI Assistant (n8n + Gemini)
-​This is a professional AI automation project that handles voice and text messages with advanced logic.
-​Key Features:
-​Voice-to-Text: Automatically transcribes audio messages using Whisper/OpenAI.
-​AI Processing: Intelligent translation and analysis powered by Gemini 2.0 Flash.
-​Advanced Routing: Custom filter logic to ensure seamless data flow for all message types.
-​Data Archiving: Automatically logs interactions in Notion and Google Sheets.
+## 📌 Project Overview
+
+This project is an AI-powered automation workflow built with n8n.
+It processes Telegram text and voice messages, analyzes them using AI, and automatically stores structured data in Notion and Google Sheets.
+
+This is a real automation scenario demonstrating multi-service API integration and AI-powered data processing.
+
+---
+
+## 🎯 Goal
+
+To build an end-to-end AI automation system that:
+
+- Receives Telegram messages
+- Converts voice messages to text (Whisper / OpenAI)
+- Sends content to Gemini for analysis and translation
+- Applies custom routing logic
+- Stores structured data in Notion
+- Logs entries in Google Sheets
+- Sends automated replies back to Telegram
+
+---
+
+## ⚙️ Workflow Logic
+
+Telegram Trigger  
+↓  
+Voice-to-Text (if audio)  
+↓  
+AI Processing (Gemini 2.0 Flash)  
+↓  
+Custom Filtering & Routing  
+↓  
+Notion Database Entry  
+↓  
+Google Sheets Logging  
+↓  
+Telegram Response
+
+---
+
+## 🧠 Tech Stack
+
+- n8n (Workflow Automation)
+- Telegram Bot API
+- Google Gemini API
+- OpenAI API (Whisper)
+- Notion API
+- Google Sheets API
+- JSON Data Processing
+
+---
+
+## 📦 Setup Instructions
+
+To run this workflow:
+
+1. Install and run n8n
+2. Import the provided workflow.json
+3. Add credentials:
+   - Telegram Bot Token
+   - Gemini API Key
+   - OpenAI API Key
+   - Notion Integration Token
+   - Google Sheets Credentials
+4. Activate the workflow
+
+---
+
+## 📊 Example Use Case
+
+User sends:
+"Spent 45$ on groceries"
+
+System:
+- Detects expense
+- Extracts amount
+- Creates entry in Notion
+- Logs row in Google Sheets
+- Confirms action in Telegram
+
+---
+
+## 💡 Skills Demonstrated
+
+- AI Integration in Automation
+- API Authentication & Configuration
+- Multi-Service Data Synchronization
+- Conditional Logic & Routing
+- Business Process Automation Design
+
+---
+
+## 👩‍💻 Author
+
+Maryna  
+AI & Automation Workflow Developer  
+2026
