@@ -35,3 +35,11 @@
 ---
 
 ## 📸 Project in Action / Проект в действии
+### Workflow in n8n / Схема в n8n
+![n8n Workflow](Снимок%20экрана%202026-03-07%20123630.png)
+
+### Data in Notion / Данные в Notion
+![Notion Database](Снимок%20экрана%202026-03-07%20123722.png)
+
+### Google Sheets Logs / Записи в Google Таблицах
+![Google Sheets](Снимок%20экрана%202026-03-07%20125333.png)
